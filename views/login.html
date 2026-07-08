@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Entrar</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body class="checkin-body">
+  <main class="login-container">
+    <form class="login-cartao" method="POST" action="/admin/login">
+      <h1>🔒 Painel Admin</h1>
+      <p id="erro-login" class="erro-login oculto">Senha incorreta. Tente novamente.</p>
+      <input type="password" name="senha" placeholder="Senha" autofocus required>
+      <button type="submit" class="botao-primario">Entrar</button>
+    </form>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get('erro')) {
+      document.getElementById('erro-login').classList.remove('oculto');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Admin — Presença</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+  <header class="admin-topo">
+    <h1>📋 Presença</h1>
+    <nav class="abas">
+      <button class="aba ativa" data-aba="hoje">Hoje</button>
+      <button class="aba" data-aba="semana">Semana</button>
+      <button class="aba" data-aba="fechamento">Fechamento</button>
+      <button class="aba" data-aba="funcionarios">Funcionários</button>
+    </nav>
+    <div class="topo-acoes">
+      <a href="/admin/qr" class="link-topo">QR code</a>
+      <form method="POST" action="/admin/logout"><button class="link-topo sair">Sair</button></form>
+    </div>
+  </header>
+
+  <main class="admin-conteudo">
+    <!-- Visão do dia -->
+    <section id="painel-hoje" class="painel">
+      <h2 id="hoje-titulo"></h2>
+      <div class="cartao">
+        <h3>✅ Registraram presença</h3>
+        <ul id="hoje-presentes" class="lista-simples"></ul>
+      </div>
+      <div class="cartao">
+        <h3>Sem registro hoje</h3>
+        <ul id="hoje-ausentes" class="lista-simples cinza"></ul>
+      </div>
+    </section>
+
+    <!-- Visão da semana -->
+    <section id="painel-semana" class="painel oculto">
+      <div class="navegacao-semana">
+        <button id="semana-anterior" class="botao-nav">‹ Anterior</button>
+        <div class="periodo">
+          <strong>Semana de pagamento</strong>
+          <span id="semana-periodo"></span>
+        </div>
+        <button id="semana-proxima" class="botao-nav">Próxima ›</button>
+      </div>
+      <p class="dica">Toque numa célula para adicionar ou remover presença (correção manual).</p>
+      <div class="tabela-rolagem">
+        <table id="tabela-semana" class="tabela"></table>
+      </div>
+    </section>
+
+    <!-- Fechamento -->
+    <section id="painel-fechamento" class="painel oculto">
+      <div class="cartao">
+        <button id="gerar-fechamento" class="botao-primario">Gerar fechamento</button>
+        <p class="dica">Mostra a última semana completa (terça a domingo) — use na quarta-feira para pagar.</p>
+      </div>
+      <div id="fechamento-resultado" class="oculto">
+        <h2 id="fechamento-titulo"></h2>
+        <div class="tabela-rolagem">
+          <table id="tabela-fechamento" class="tabela"></table>
+        </div>
+        <a id="baixar-csv" class="botao-primario botao-link" href="#">⬇ Exportar CSV</a>
+      </div>
+    </section>
+
+    <!-- Funcionários -->
+    <section id="painel-funcionarios" class="painel oculto">
+      <div class="cartao">
+        <h3>Adicionar funcionário</h3>
+        <form id="form-novo" class="form-linha">
+          <input type="text" id="novo-nome" placeholder="Nome" required>
+          <input type="number" id="novo-diaria" placeholder="Diária R$ (opcional)" min="0" step="0.01">
+          <button type="submit" class="botao-primario">Adicionar</button>
+        </form>
+      </div>
+      <div class="tabela-rolagem">
+        <table id="tabela-funcionarios" class="tabela"></table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

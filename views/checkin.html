@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar Presença</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body class="checkin-body">
+  <main class="checkin-container">
+    <header class="checkin-header">
+      <h1>👋 Registrar presença</h1>
+      <p id="data-hoje"></p>
+    </header>
+
+    <div id="lista" class="lista-funcionarios">
+      <p class="carregando">Carregando…</p>
+    </div>
+
+    <!-- Tela de confirmação -->
+    <div id="confirmacao" class="confirmacao oculto">
+      <div class="confirmacao-cartao">
+        <div id="conf-icone" class="conf-icone">✅</div>
+        <h2 id="conf-titulo"></h2>
+        <p id="conf-detalhe"></p>
+        <button id="conf-voltar" class="botao-secundario">Voltar</button>
+      </div>
+    </div>
+  </main>
+  <script src="/static/js/checkin.js"></script>
+</body>
+</html>

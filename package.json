@@ -1,0 +1,17 @@
+{
+  "name": "sistema-presenca-restaurante",
+  "version": "1.0.0",
+  "description": "Controle de presença de funcionários do restaurante (check-in por QR code, semana de pagamento terça a domingo)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4"
+  }
+}
